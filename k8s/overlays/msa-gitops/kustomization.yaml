@@ -8,7 +8,7 @@ resources:
 images:
   - name: frontend
     newName: 726510511705.dkr.ecr.ap-southeast-1.amazonaws.com/frontend
-    newTag: c8914920590d57b28b962da9b392523aa203c937
+    newTag: 6a9de59283aa6910f7763af1f6401f73ce494ec8
   - name: backend
     newName: 726510511705.dkr.ecr.ap-southeast-1.amazonaws.com/backend
-    newTag: c8914920590d57b28b962da9b392523aa203c937
+    newTag: 6a9de59283aa6910f7763af1f6401f73ce494ec8
