@@ -162,6 +162,16 @@ resource "aws_security_group" "jenkins" {
   }
 }
 
+# Jenkins reaches the EKS private endpoint, so the cluster must accept 443 from it
+resource "aws_vpc_security_group_ingress_rule" "eks_from_jenkins" {
+  description                  = "Jenkins kubectl to EKS API"
+  security_group_id            = module.eks.cluster_security_group_id
+  referenced_security_group_id = aws_security_group.jenkins.id
+  ip_protocol                  = "tcp"
+  from_port                    = 443
+  to_port                      = 443
+}
+
 resource "aws_instance" "jenkins" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = var.jenkins_instance_type
@@ -177,4 +187,7 @@ resource "aws_instance" "jenkins" {
     volume_type = "gp3"
   }
   tags = { Name = "${var.name}-jenkins" }
+
+  # user_data runs only on first boot; updating it would stop the instance and change its public IP
+  lifecycle { ignore_changes = [user_data] }
 }
