@@ -1,0 +1,15 @@
+# Part 1: Jenkins deploys this. Part 2 gets its own overlay (msa-gitops) next to it
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: msa-jenkins
+resources:
+  - namespace.yaml
+  - ../../base
+# the Jenkinsfile in sd6210_msa replaces both tags with the app commit SHA at deploy time, nothing is committed back
+images:
+  - name: frontend
+    newName: 726510511705.dkr.ecr.ap-southeast-1.amazonaws.com/frontend
+    newTag: set-by-jenkins
+  - name: backend
+    newName: 726510511705.dkr.ecr.ap-southeast-1.amazonaws.com/backend
+    newTag: set-by-jenkins

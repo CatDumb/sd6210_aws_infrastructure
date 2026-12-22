@@ -1,0 +1,7 @@
+# Shared app manifests. Deploy an overlay, not this: it has no namespace and no image tags
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - mongo.yaml
+  - backend.yaml
+  - frontend.yaml
