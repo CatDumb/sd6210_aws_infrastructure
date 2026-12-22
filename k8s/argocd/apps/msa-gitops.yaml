@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: msa-gitops
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/CatDumb/sd6210_aws_infrastructure.git
+    targetRevision: main
+    path: k8s/overlays/msa-gitops
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: msa-gitops
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-image-updater-config
+data:
+  # ECR tokens last 12 h
+  registries.conf: |
+    registries:
+      - name: ECR
+        prefix: 726510511705.dkr.ecr.ap-southeast-1.amazonaws.com
+        api_url: https://726510511705.dkr.ecr.ap-southeast-1.amazonaws.com
+        credentials: ext:/scripts/ecr-login.sh
+        credsexpire: 10h
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argocd-image-updater-controller
+spec:
+  template:
+    spec:
+      containers:
+        - name: argocd-image-updater-controller
+          volumeMounts:
+            - name: ecr-login
+              mountPath: /scripts
+      volumes:
+        - name: ecr-login
+          configMap:
+            name: ecr-login
+            defaultMode: 0555

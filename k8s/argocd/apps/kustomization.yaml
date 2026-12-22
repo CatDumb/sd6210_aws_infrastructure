@@ -1,0 +1,8 @@
+# Apply by hand after k8s/argocd/install is running and the git-creds secret exists:
+#   kubectl apply -k k8s/argocd/apps
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: argocd
+resources:
+  - msa-gitops.yaml
+  - image-updater.yaml

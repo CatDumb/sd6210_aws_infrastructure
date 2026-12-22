@@ -1,0 +1,27 @@
+# Finds the newest commit-SHA tag in ECR and commits it to k8s/overlays/msa-gitops/kustomization.yaml on main
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: msa-gitops
+spec:
+  commonUpdateSettings:
+    updateStrategy: newest-build
+    allowTags: regexp:^[0-9a-f]{40}$
+  writeBackConfig:
+    method: git:secret:git-creds # GitHub token, created by hand, never committed
+    gitConfig:
+      branch: main
+      writeBackTarget: kustomization
+  applicationRefs:
+    - namePattern: msa-gitops
+      images:
+        - alias: frontend
+          imageName: 726510511705.dkr.ecr.ap-southeast-1.amazonaws.com/frontend
+          manifestTargets:
+            kustomize:
+              name: frontend # the images[].name entry in the overlay
+        - alias: backend
+          imageName: 726510511705.dkr.ecr.ap-southeast-1.amazonaws.com/backend
+          manifestTargets:
+            kustomize:
+              name: backend

@@ -1,0 +1,13 @@
+# Image Updater runs this to log in to ECR. No stored AWS keys: the AWS CLI in its image uses the EKS node role
+# (AmazonEC2ContainerRegistryReadOnly) through IMDSv2, which pods reach because the node hop limit is 2.
+# Inline on purpose: a separate .sh file gets CRLF line endings on Windows and would not run.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ecr-login
+data:
+  ecr-login.sh: |
+    #!/bin/sh
+    set -e
+    token=$(aws ecr get-login-password --region ap-southeast-1)
+    echo "AWS:$token"
